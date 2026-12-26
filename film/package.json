@@ -1,0 +1,6 @@
+{
+  "name": "ws502-film",
+  "private": true,
+  "description": "Frame-exact renderer for the WS502 film",
+  "dependencies": { "puppeteer-core": "^24.0.0" }
+}

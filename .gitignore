@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+film/scene.js
+film/film.html
+film/*.mp4
+film/*.jpg
+__pycache__/

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inside the WS502</title>
+<meta name="claude:search" content="Animated 3D explainer of the Bosch Rexroth WS502 robotics training cell with its KUKA KR 6 R700 sixx robot. Press play or drag the timeline through three chapters: a tour of the parts, the cell assembling itself, and the 4Block program moving cubes between racks beside a live operator screen. Dark CAD-style tour, light assembly scenes, orange robot.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f3f4f6;--bar:#14171d;--line:#3a3f4a;--card:transparent;--acc:#ff7a1a}
+body.light{color-scheme:light;--ink:#15181d;--bar:#f5f6f7;--line:#c3c8cd;--card:#f8f9fa;--acc:#d9540b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1a1d25;color:var(--ink);font:16px/1.4 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#gl,#lines{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lines{pointer-events:none}
+#cap{position:absolute;left:20px;top:20px;max-width:min(420px,calc(100% - 40px));pointer-events:none}
+#cap h1{margin:0;font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.01em}
+#cap p{margin:6px 0 0;font-size:clamp(17px,2vw,22px);line-height:1.3;padding-bottom:9px;width:fit-content}
+body.light #cap{background:var(--card);padding:14px 18px;border-radius:3px}
+body.light #cap h1{font-size:clamp(23px,2.6vw,32px)}
+body.light #cap p{font-size:clamp(15px,1.5vw,18px);padding:0}
+.chip{position:absolute;left:0;top:0;background:#15181d;color:#fff;font-size:14px;line-height:1;padding:7px 10px;border-radius:2px;white-space:nowrap;pointer-events:none}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 60% at 0 0,#1a1d25e6 25%,#1a1d2500)}body.light #stage::after{display:none}#cap,#chips,#hmi,#lines{z-index:1}
+#note{position:absolute;left:20px;bottom:12px;margin:0;font-size:13px;color:#d5d8dd;background:#1a1d25b8;padding:3px 7px;border-radius:2px;pointer-events:none;max-width:calc(100% - 40px);z-index:1}body.light #note{color:#3b4148;background:#e8ebedcc}
+#hmi{position:absolute;right:16px;top:16px;width:min(42%,800px);height:auto;border:10px solid #15181d;border-radius:8px;display:none;pointer-events:none}
+#fade{position:absolute;inset:0;pointer-events:none;opacity:0}
+#load{position:absolute;left:20px;bottom:44px;margin:0}
+nav{flex:none;display:flex;gap:14px;align-items:center;padding:10px 16px;background:var(--bar);border-top:1px solid var(--line)}
+button{font:500 16px/1 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:3px;min-height:44px;padding:0 14px;cursor:pointer}
+#play{background:var(--ink);color:var(--bar);border-color:var(--ink);width:80px;flex:none}
+button:focus-visible,.ch input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#chs{flex:1;display:flex;gap:12px}
+.ch{flex:1;display:block;font-size:14px;line-height:1.2}
+.ch span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;margin:0;background:none;cursor:pointer}
+.ch input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--acc) var(--p,0%),var(--line) var(--p,0%))}
+.ch input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--acc) var(--p,0%),var(--line) var(--p,0%))}
+.ch input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--acc);opacity:0}
+.ch input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--acc);opacity:0}
+.ch.on input::-webkit-slider-thumb{opacity:1}.ch.on input::-moz-range-thumb{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:640px){nav{flex-wrap:wrap;gap:8px 12px;padding:8px 14px}#chs{gap:8px}.ch{font-size:13px}#hmi{width:calc(100% - 32px);top:auto;bottom:40px;border-width:6px}.chip{font-size:13px;padding:6px 8px}#side{width:100%;display:flex;gap:8px}#side:not(:has(button:not([hidden]))){display:none}#side button{flex:1}}
+body.film nav{display:none}
+body.film #note{bottom:26px}
+body.film.tall #cap{left:60px;top:150px;max-width:900px}
+body.film.tall #cap h1{font-size:84px}body.film.tall #cap p{font-size:46px;padding-bottom:18px}
+body.film.tall #note{left:60px;bottom:120px;font-size:28px}
+body.film.wide #cap{left:36px;top:36px;max-width:700px}
+body.film.wide #cap h1{font-size:44px}body.film.wide #cap p{font-size:25px}
+body.film.wide .chip{font-size:21px;padding:10px 14px}
+body.film.wide #note{left:36px;font-size:20px}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="gl" aria-label="Animated 3D model of the WS502 robot training cell"></canvas>
+  <svg id="lines" aria-hidden="true"></svg>
+  <div id="cap" aria-live="polite"><h1 id="ct">Inside the WS502</h1><p id="cs">A robot training cell with a KUKA arm</p></div>
+  <div id="chips"></div>
+  <canvas id="hmi" width="1000" height="640" aria-label="Operator screen"></canvas>
+  <div id="fade"></div>
+  <p id="load">Loading the 3D model…</p>
+  <p id="note">Unofficial model, some dimensions estimated</p>
+</main>
+<nav>
+  <button id="play">Play</button>
+  <div id="chs"></div>
+  <div id="side"><button id="reset" hidden>Reset view</button> <button id="scr" hidden aria-pressed="false">Operator screen</button></div>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="ws502.js"></script>
+</body>
+</html>
