@@ -18,7 +18,7 @@ An interactive 3D model and films of the Bosch Rexroth WS502, a robotics trainin
 
 ## Interactive 3D page
 
-Download the repository and open [`web/index.html`](web/index.html) in a browser. It needs an internet connection, because three.js and the font load from the web.
+**Try it:** [open the 3D model in your browser](https://ahmedaljafari.github.io/kuka-ws502-robot-cell/web/). You can also download the repository and open [`web/index.html`](web/index.html); it still needs an internet connection, because three.js and the font load from the web.
 
 The page has three chapters: a tour of the cell, the assembly, and a test run of the 4Block program with the operator screen. Drag to turn the view and scroll to zoom.
 
@@ -51,4 +51,6 @@ node render.js film ws502.mp4 0 2550
 
 If Chrome or ffmpeg are not found, set the `CHROME` and `FFMPEG` environment variables to their full paths.
 
-KUKA, Bosch Rexroth and other names are trademarks of their owners.
+## License
+
+[MIT](LICENSE). KUKA, Bosch Rexroth and other names are trademarks of their owners.
